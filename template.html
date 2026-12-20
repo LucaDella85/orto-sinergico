@@ -167,6 +167,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <script>
 {
 const COLTURE=/*COLTURE*/[];
+const STANDALONE=/*STANDALONE*/false;
 const byId=Object.fromEntries(COLTURE.map(c=>[c.id,c]));
 const MESI=['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
 const MESIF=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
@@ -274,7 +275,7 @@ V.oggi=()=>{
  const mese=MESELAV[Q>>1];
  const gm=giorniMeteo();
  let met;
- if(!gm.length){met=`<p class="mut">Le previsioni non sono ancora disponibili. Imposta il luogo dell’orto in <a href="#impostazioni">Impostazioni</a>: le previsioni a 16 giorni vengono aggiornate ogni mattina.</p>`}
+ if(!gm.length){met=`<p class="mut">Le previsioni non sono ancora disponibili. Imposta il luogo dell’orto in <a href="#impostazioni">Impostazioni</a>: le previsioni a 8 giorni ${STANDALONE?'si aggiornano quando apri l’app':'vengono aggiornate ogni mattina'}.</p>`}
  else{const gt=giorniTendenza();met=`<div class="meteo">${gm.map(g=>tile(g,false)).join('')}</div>
  ${boxPeriodi()}
  ${gt.length?`<h3 style="margin-top:16px">Tendenza fino al ${esc(fmt(parse(gt[gt.length-1].d)))}</h3><p class="small mut" style="margin-top:-4px">Oltre la settimana le previsioni sono meno affidabili: usale per capire la direzione (più freddo o più mite, secco o piovoso), non per fissare i lavori.</p><div class="meteo tend">${gt.map(g=>tile(g,true)).join('')}</div>`:''}
@@ -366,11 +367,12 @@ V.pratiche=()=>`<h2>I principi dell’orto sinergico</h2>
  <div class="grid">${MACERATI.map(([t,d])=>`<div class="card"><h3>${esc(t)}</h3><p style="margin:0">${esc(d)}</p></div>`).join('')}</div>`;
 
 V.impostazioni=()=>`<h2>Impostazioni</h2>
- <div class="card" style="max-width:620px"><h3>Luogo dell’orto</h3><p class="small mut" style="margin-top:0">Serve per le previsioni meteo, aggiornate ogni mattina. Trovi le coordinate su una mappa tenendo premuto il punto dell’orto.</p>
+ <div class="card" style="max-width:620px"><h3>Luogo dell’orto</h3><p class="small mut" style="margin-top:0">Serve per le previsioni meteo, aggiornate ${STANDALONE?'quando apri l’app':'ogni mattina'}. Trovi le coordinate su una mappa tenendo premuto il punto dell’orto.</p>
  <form id="fcfg"><label for="cl">Nome del luogo</label><input id="cl" value="${esc(S.cfg.luogo||'')}" placeholder="Es. Montebelluna">
  <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="clat">Latitudine</label><input id="clat" inputmode="decimal" value="${esc(S.cfg.lat??'')}" placeholder="45.77"></div><div style="flex:1"><label for="clon">Longitudine</label><input id="clon" inputmode="decimal" value="${esc(S.cfg.lon??'')}" placeholder="12.04"></div></div>
- <div class="row" style="margin-top:14px"><button class="pri" type="submit">Salva</button><span id="cfgmsg" class="small mut"></span></div></form></div>
- <div class="card" style="max-width:620px;margin-top:16px"><h3>Copia dei dati</h3><p class="small mut" style="margin-top:0">Copia prose e diario in formato testo per conservarli altrove.</p><button id="copia">Copia i dati</button> <span id="copmsg" class="small mut"></span></div>`;
+ <div class="row" style="margin-top:14px"><button class="pri" type="submit">Salva</button>${STANDALONE?'<button type="button" id="geo">Usa la mia posizione</button>':''}<span id="cfgmsg" class="small mut"></span></div></form></div>
+ <div class="card" style="max-width:620px;margin-top:16px"><h3>Copia dei dati</h3><p class="small mut" style="margin-top:0">Copia prose e diario in formato testo per conservarli altrove.</p><button id="copia">Copia i dati</button> <span id="copmsg" class="small mut"></span></div>
+ ${STANDALONE?`<div class="card" style="max-width:620px;margin-top:16px"><h3>Backup sul telefono</h3><p class="small mut" style="margin-top:0">Prose e diario sono salvati solo in questo browser. Scarica ogni tanto un backup: se cambi telefono o cancelli i dati del browser lo potrai reimportare.</p><div class="row"><button id="bkdown">Scarica backup</button><label class="btn" style="margin:0;display:inline-flex;align-items:center">Importa backup<input type="file" id="bkup" accept="application/json,.json" hidden></label></div><span id="bkmsg" class="small mut"></span></div>`:''}`;
 
 /* ---------- render ---------- */
 let VIEW='oggi';
@@ -445,7 +447,7 @@ async function setPiano(pid,st,arr){if(!S.db)return;const p=S.prose.find(x=>x.id
 function flash(t){$('#stato').textContent=t}
 
 /* ---------- eventi ---------- */
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-q],[data-qnav],[data-scheda],[data-chiudi],[data-nuovo],[data-mod],[data-fatto],[data-del],[data-prosa-nuova],[data-prosa-mod],[data-pdel],[data-add],[data-rm],[data-pick],#copia');if(!t)return;const d=t.dataset;
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-q],[data-qnav],[data-scheda],[data-chiudi],[data-nuovo],[data-mod],[data-fatto],[data-del],[data-prosa-nuova],[data-prosa-mod],[data-pdel],[data-add],[data-rm],[data-pick],#copia,#geo,#bkdown');if(!t)return;const d=t.dataset;
  if(d.q){SEL=+d.q;return render()}
  if(d.qnav){SEL=d.qnav==='0'?OGGI:(SEL+(+d.qnav)+24)%24;return render()}
  if(d.scheda)return scheda(d.scheda);
@@ -460,6 +462,8 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-q],[
  if(d.add){const[p,s]=d.add.split('|');return formAdd(p,s)}
  if(d.rm){const[p,s,i]=d.rm.split('|');const pr=S.prose.find(x=>x.id===p);return setPiano(p,s,(pr.piano?.[ANNO]?.[s]||[]).filter(x=>x!==i))}
  if(d.pick){const[p,s,i]=d.pick.split('|');const pr=S.prose.find(x=>x.id===p);setPiano(p,s,[...(pr.piano?.[ANNO]?.[s]||[]),i]);return dlg.close()}
+ if(t.id==='geo'){if(!navigator.geolocation)return;$('#cfgmsg').textContent='Cerco la posizione…';navigator.geolocation.getCurrentPosition(p=>{$('#clat').value=p.coords.latitude.toFixed(4);$('#clon').value=p.coords.longitude.toFixed(4);$('#cfgmsg').textContent='Posizione trovata: premi Salva.'},()=>{$('#cfgmsg').textContent='Posizione non disponibile.'});return}
+ if(t.id==='bkdown'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S.db.esporta(),null,1)],{type:'application/json'}));a.download='orto-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();return}
  if(t.id==='copia'){try{await navigator.clipboard.writeText(JSON.stringify({prose:S.prose,diario:S.diario,luogo:S.cfg},null,1));$('#copmsg').textContent='Copiati.'}catch{$('#copmsg').textContent='Copia non consentita qui.'}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.n[data-scheda]'))scheda(e.target.dataset.scheda)});
 document.addEventListener('input',e=>{const t=e.target;
@@ -472,7 +476,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='fcfg')return;e.pr
  const lat=parseFloat($('#clat').value.replace(',','.')),lon=parseFloat($('#clon').value.replace(',','.'));
  if(!(lat>=-90&&lat<=90&&lon>=-180&&lon<=180))return $('#cfgmsg').textContent='Coordinate non valide.';
  if(!S.db)return $('#cfgmsg').textContent='Archivio non raggiungibile.';
- try{await S.db.doc('config/orto').set({luogo:$('#cl').value.trim(),lat,lon,agg:new Date().toISOString()});$('#cfgmsg').textContent='Salvato. Le previsioni arriveranno al prossimo aggiornamento.'}catch(x){$('#cfgmsg').textContent='Non salvato: '+(x?.message||x)}});
+ try{await S.db.doc('config/orto').set({luogo:$('#cl').value.trim(),lat,lon,agg:new Date().toISOString()});$('#cfgmsg').textContent=STANDALONE?'Salvato. Scarico le previsioni…':'Salvato. Le previsioni arriveranno al prossimo aggiornamento.';if(STANDALONE)S.db.meteo(true).then(()=>$('#cfgmsg')&&($('#cfgmsg').textContent='Salvato, previsioni aggiornate.')).catch(()=>$('#cfgmsg')&&($('#cfgmsg').textContent='Salvato, ma le previsioni non sono arrivate: riprova più tardi.'))}catch(x){$('#cfgmsg').textContent='Non salvato: '+(x?.message||x)}});
 addEventListener('hashchange',()=>{render();try{document.getElementById('altro').hidePopover()}catch(e){}scrollTo(0,0)});
 addEventListener('claude:export',e=>{if(VIEW==='diario')e.detail.setRows('#view table',S.diario.map(x=>({Data:x.data,Lavoro:TIPI[x.tipo]||x.tipo,Stato:x.stato,Colture:x.colture||'',Prosa:x.prosa||'',Quantità:x.qta||'',Note:x.note||''})))});
 
@@ -480,10 +484,38 @@ $('#oggiTxt').textContent=today.toLocaleDateString('it-IT',{weekday:'long',day:'
 render();
 
 /* ---------- dati ---------- */
+document.addEventListener('change',async e=>{if(e.target.id!=='bkup'||!e.target.files[0])return;try{const j=JSON.parse(await e.target.files[0].text());S.db.importa(j);$('#bkmsg').textContent='Backup importato.'}catch(x){$('#bkmsg').textContent='File non valido.'}});
+function localDb(){const K='orto-db-v1',subs=[];
+ let D;try{D=JSON.parse(localStorage.getItem(K))}catch{}D=D||{};
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch{flash('Spazio del browser pieno: dati non salvati')}subs.forEach(f=>f())};
+ const col=c=>(D[c]=D[c]||{});
+ const snapCol=c=>({metadata:{fromCache:false},docs:Object.entries(col(c)).map(([id,v])=>({id,data:()=>structuredClone(v)}))});
+ const docRef=path=>{const[c,id]=path.split('/');return{
+  set:async d=>{col(c)[id]=structuredClone(d);save()},
+  update:async d=>{if(!col(c)[id])throw new Error('documento mancante');Object.assign(col(c)[id],structuredClone(d));save()},
+  delete:async()=>{delete col(c)[id];save()},
+  onSnapshot:(cb)=>{const f=()=>{const v=col(c)[id];cb({exists:!!v,metadata:{fromCache:false},data:()=>structuredClone(v)})};subs.push(f);f()}}};
+ const db={doc:docRef,collection:c=>({
+  add:async d=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);col(c)[id]=structuredClone(d);save();return{id}},
+  onSnapshot:cb=>{const f=()=>cb(snapCol(c));subs.push(f);f()}}),
+  esporta:()=>({app:'orto-sinergico',versione:1,esportato:new Date().toISOString(),prose:D.prose||{},diario:D.diario||{},config:D.config||{}}),
+  importa:j=>{if(!j||typeof j!=='object'||(!j.prose&&!j.diario))throw new Error('formato');for(const k of['prose','diario','config'])if(j[k]&&typeof j[k]==='object')D[k]=j[k];save()},
+  vuoto:()=>!D.prose&&!D.diario,
+  async meteo(forza){const c=col('config').orto;if(!c||c.lat==null)return;const m=col('meteo').previsioni;
+   if(!forza&&m&&Date.now()-new Date(m.aggiornato)<3*3600e3)return;
+   const u=`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,weather_code&hourly=soil_temperature_6cm&timezone=auto&forecast_days=8`;
+   const r=await fetch(u);if(!r.ok)throw new Error('meteo '+r.status);const d=await r.json(),dl=d.daily,hr=d.hourly||{},suolo={};
+   (hr.time||[]).forEach((t,i)=>{const v=hr.soil_temperature_6cm[i];if(v!=null)(suolo[t.slice(0,10)]=suolo[t.slice(0,10)]||[]).push(v)});
+   col('meteo').previsioni={aggiornato:new Date().toISOString(),luogo:c.luogo||'',fonte:'Open-Meteo',giorni:dl.time.map((day,i)=>{const s=suolo[day];return{d:day,tmin:dl.temperature_2m_min[i],tmax:dl.temperature_2m_max[i],pioggia:dl.precipitation_sum[i]||0,prob:dl.precipitation_probability_max[i],vento:dl.wind_speed_10m_max[i]||0,codice:dl.weather_code[i],suolo:s?Math.round(s.reduce((a,b)=>a+b,0)/s.length*10)/10:null}})};save()}};
+ return db}
 let rq=0;const soon=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;if(dlg.open&&body.querySelector('form'))return;if(document.activeElement?.closest?.('#fcfg'))return;render()})};
 dlg.addEventListener('close',()=>render());
 (async()=>{const timer=setTimeout(()=>flash('Archivio non raggiungibile: i dati potrebbero non essere aggiornati'),10000);
- let db=null;try{db=await window.claude?.use?.('db')}catch{}
+ let db=null;
+ if(STANDALONE){db=localDb();if(db.vuoto()){try{const r=await fetch('seed.json');if(r.ok)db.importa(await r.json())}catch{}}
+  db.meteo().catch(()=>{});addEventListener('visibilitychange',()=>{if(!document.hidden)db.meteo().catch(()=>{})});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+ else{try{db=await window.claude?.use?.('db')}catch{}}
  if(!db){clearTimeout(timer);flash('Archivio non disponibile in questa vista: il calendario funziona, prose e diario no');return}
  S.db=db;const err=x=>{clearTimeout(timer);flash('Errore archivio: '+(x?.code||''))};
  const ok=s=>{if(!s.metadata.fromCache){clearTimeout(timer);flash('')}};

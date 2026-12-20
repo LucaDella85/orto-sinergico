@@ -1,0 +1,427 @@
+{
+ "app": "orto-sinergico",
+ "versione": 1,
+ "prose": {
+  "p0": {
+   "larghezza": "60",
+   "lunghezza": "950",
+   "nome": "Muretto aromatiche",
+   "note": "Fiori e aromatiche lungo il muretto",
+   "ordine": 0,
+   "piano": {
+    "2025": {
+     "autunno": [],
+     "estate": [
+      "tagete",
+      "calendula",
+      "nasturzio"
+     ],
+     "primavera": []
+    }
+   },
+   "tipo": "aromatiche"
+  },
+  "p1": {
+   "larghezza": "80-100",
+   "lunghezza": "950",
+   "nome": "Prosa 1",
+   "note": "",
+   "ordine": 1,
+   "piano": {
+    "2025": {
+     "autunno": [
+      "cavolo-nero",
+      "fagioli",
+      "fagiolini"
+     ],
+     "estate": [],
+     "primavera": [
+      "fave",
+      "patate"
+     ]
+    }
+   }
+  },
+  "p2": {
+   "larghezza": "80-100",
+   "lunghezza": "950",
+   "nome": "Prosa 2",
+   "note": "",
+   "ordine": 2,
+   "piano": {
+    "2025": {
+     "autunno": [
+      "lattuga",
+      "cime-di-rapa"
+     ],
+     "estate": [
+      "pomodori",
+      "basilico",
+      "Sovescio"
+     ],
+     "primavera": [
+      "piselli",
+      "agretti",
+      "biete",
+      "cipolle",
+      "lattuga"
+     ]
+    }
+   }
+  },
+  "p3": {
+   "larghezza": "80-100",
+   "lunghezza": "950",
+   "nome": "Prosa 3",
+   "note": "",
+   "ordine": 3,
+   "piano": {
+    "2025": {
+     "autunno": [
+      "spinaci",
+      "cime-di-rapa"
+     ],
+     "estate": [
+      "melanzane",
+      "peperoni",
+      "fagiolini"
+     ],
+     "primavera": []
+    }
+   }
+  },
+  "p4a": {
+   "larghezza": "80-90",
+   "lunghezza": "950",
+   "nome": "Prosa 4 (prima metà)",
+   "note": "Prosa larga divisa in due metà",
+   "ordine": 4,
+   "piano": {
+    "2025": {
+     "autunno": [
+      "radicchio"
+     ],
+     "estate": [
+      "zucchina",
+      "fagioli",
+      "mais",
+      "biete",
+      "barbabietole"
+     ],
+     "primavera": [
+      "biete",
+      "barbabietole"
+     ]
+    }
+   }
+  },
+  "p4b": {
+   "larghezza": "80-90",
+   "lunghezza": "950",
+   "nome": "Prosa 4 (seconda metà)",
+   "note": "Prosa larga divisa in due metà",
+   "ordine": 5,
+   "piano": {
+    "2025": {
+     "autunno": [
+      "porri",
+      "finocchi"
+     ],
+     "estate": [
+      "zucca",
+      "cetrioli",
+      "fagioli",
+      "mais",
+      "biete",
+      "barbabietole"
+     ],
+     "primavera": [
+      "biete",
+      "barbabietole"
+     ]
+    }
+   }
+  },
+  "p5": {
+   "larghezza": "80-100",
+   "lunghezza": "950",
+   "nome": "Prosa 5",
+   "note": "C'è un melo a metà prosa",
+   "ordine": 6,
+   "piano": {
+    "2025": {
+     "autunno": [
+      "cavolo-cappuccio",
+      "cicoria",
+      "rape"
+     ],
+     "estate": [
+      "pomodori",
+      "basilico",
+      "Sovescio"
+     ],
+     "primavera": [
+      "aglio",
+      "spinaci",
+      "finocchi"
+     ]
+    }
+   }
+  },
+  "p6": {
+   "larghezza": "80-100",
+   "lunghezza": "950",
+   "nome": "Prosa 6",
+   "note": "",
+   "ordine": 7,
+   "piano": {
+    "2025": {
+     "autunno": [
+      "cavolo-verza",
+      "lattuga"
+     ],
+     "estate": [
+      "pomodori",
+      "basilico",
+      "Sovescio"
+     ],
+     "primavera": [
+      "ceci",
+      "lattuga",
+      "ravanelli"
+     ]
+    }
+   }
+  },
+  "p7": {
+   "larghezza": "30-40",
+   "lunghezza": "950",
+   "nome": "Prosa 7",
+   "note": "Prosa stretta",
+   "ordine": 8,
+   "piano": {
+    "2025": {
+     "autunno": [
+      "topinambur"
+     ],
+     "estate": [
+      "topinambur"
+     ],
+     "primavera": [
+      "topinambur"
+     ]
+    }
+   },
+   "tipo": "aromatiche"
+  }
+ },
+ "diario": {
+  "d01": {
+   "colture": "Grelinette (prima parte)",
+   "data": "2025-01-13",
+   "note": "",
+   "prosa": "",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "lavorazione"
+  },
+  "d02": {
+   "colture": "Aglio, aglione",
+   "data": "2025-02-10",
+   "note": "",
+   "prosa": "",
+   "qta": "circa 20 aglio, 3/4 aglione",
+   "stato": "fatto",
+   "tipo": "semina"
+  },
+  "d03": {
+   "colture": "Compost",
+   "data": "2025-02-10",
+   "note": "In aggiunta ai 6/7 secchi di novembre",
+   "prosa": "",
+   "qta": "5 secchi",
+   "stato": "fatto",
+   "tipo": "concimazione"
+  },
+  "d04": {
+   "colture": "Fave",
+   "data": "2025-02-17",
+   "note": "",
+   "prosa": "",
+   "qta": "un pacchetto",
+   "stato": "fatto",
+   "tipo": "semina"
+  },
+  "d05": {
+   "colture": "Piselli",
+   "data": "2025-02-24",
+   "note": "",
+   "prosa": "Prosa 2",
+   "qta": "quasi un pacchetto",
+   "stato": "fatto",
+   "tipo": "semina"
+  },
+  "d06": {
+   "colture": "Spinaci",
+   "data": "2025-02-24",
+   "note": "Nella prosa dell'aglio",
+   "prosa": "Prosa 5",
+   "qta": "un pacchetto",
+   "stato": "fatto",
+   "tipo": "semina"
+  },
+  "d07": {
+   "colture": "Grelinette",
+   "data": "2025-02-24",
+   "note": "Prosa grande",
+   "prosa": "",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "lavorazione"
+  },
+  "d08": {
+   "colture": "Ceci, topinambur",
+   "data": "2025-03-03",
+   "note": "",
+   "prosa": "",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "semina"
+  },
+  "d09": {
+   "colture": "Grelinette",
+   "data": "2025-03-03",
+   "note": "Parte del topinambur",
+   "prosa": "Prosa 7",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "lavorazione"
+  },
+  "d10": {
+   "colture": "Melanzane, pomodori",
+   "data": "2025-03-03",
+   "note": "",
+   "prosa": "",
+   "qta": "1 vaschetta da 6 ciascuno",
+   "stato": "fatto",
+   "tipo": "semenzaio"
+  },
+  "d11": {
+   "colture": "Pomodori (seconda parte), zucca, zucchine, cetrioli",
+   "data": "2025-03-10",
+   "note": "",
+   "prosa": "",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "semenzaio"
+  },
+  "d12": {
+   "colture": "Cipolle, biete, insalata, agretti, patate, barbabietole",
+   "data": "2025-03-17",
+   "note": "Semine e trapianti in orto",
+   "prosa": "",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "semina"
+  },
+  "d13": {
+   "colture": "Mais",
+   "data": "2025-03-24",
+   "note": "",
+   "prosa": "",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "semina"
+  },
+  "d14": {
+   "colture": "Fagioli, fagiolini",
+   "data": "2025-04-21",
+   "note": "Nella parte del mais",
+   "prosa": "Prosa 4 (prima metà)",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "semina"
+  },
+  "d15": {
+   "colture": "Zucchine, zucche, cetrioli",
+   "data": "2025-04-21",
+   "note": "",
+   "prosa": "",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "trapianto"
+  },
+  "d16": {
+   "colture": "Fagioli, fagiolini",
+   "data": "2025-04-28",
+   "note": "Nella parte di peperoni e melanzane",
+   "prosa": "Prosa 3",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "semina"
+  },
+  "d17": {
+   "colture": "Biete, agretti",
+   "data": "2025-04-28",
+   "note": "",
+   "prosa": "",
+   "qta": "alcune",
+   "stato": "fatto",
+   "tipo": "trapianto"
+  },
+  "d18": {
+   "colture": "Pomodori",
+   "data": "2025-05-12",
+   "note": "",
+   "prosa": "",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "trapianto"
+  },
+  "d19": {
+   "colture": "Peperoni, melanzane",
+   "data": "2025-05-19",
+   "note": "",
+   "prosa": "Prosa 3",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "trapianto"
+  },
+  "d20": {
+   "colture": "Basilico",
+   "data": "2025-06-02",
+   "note": "",
+   "prosa": "",
+   "qta": "",
+   "stato": "fatto",
+   "tipo": "trapianto"
+  },
+  "d21": {
+   "colture": "Zucchine",
+   "data": "2025-06-09",
+   "note": "",
+   "prosa": "",
+   "qta": "due piantine aggiuntive",
+   "stato": "fatto",
+   "tipo": "trapianto"
+  },
+  "d22": {
+   "colture": "Grelinette",
+   "data": "2027-01-11",
+   "note": "Come nel 2025: solo a terreno asciutto",
+   "prosa": "",
+   "qta": "",
+   "stato": "previsto",
+   "tipo": "lavorazione"
+  },
+  "d23": {
+   "colture": "Compost maturo",
+   "data": "2027-02-08",
+   "note": "Come nel 2025, sotto la pacciamatura",
+   "prosa": "",
+   "qta": "",
+   "stato": "previsto",
+   "tipo": "concimazione"
+  }
+ }
+}
