@@ -275,7 +275,7 @@ V.oggi=()=>{
  const mese=MESELAV[Q>>1];
  const gm=giorniMeteo();
  let met;
- if(!gm.length){met=`<p class="mut">Le previsioni non sono ancora disponibili. Imposta il luogo dell’orto in <a href="#impostazioni">Impostazioni</a>: le previsioni a 8 giorni ${STANDALONE?'si aggiornano quando apri l’app':'vengono aggiornate ogni mattina'}.</p>`}
+ if(!gm.length){met=`<p class="mut">Le previsioni non sono ancora disponibili. Imposta il luogo dell’orto in <a href="#impostazioni">Impostazioni</a>: le previsioni a 16 giorni ${STANDALONE?'si aggiornano quando apri l’app':'vengono aggiornate ogni mattina'}.</p>`}
  else{const gt=giorniTendenza();met=`<div class="meteo">${gm.map(g=>tile(g,false)).join('')}</div>
  ${boxPeriodi()}
  ${gt.length?`<h3 style="margin-top:16px">Tendenza fino al ${esc(fmt(parse(gt[gt.length-1].d)))}</h3><p class="small mut" style="margin-top:-4px">Oltre la settimana le previsioni sono meno affidabili: usale per capire la direzione (più freddo o più mite, secco o piovoso), non per fissare i lavori.</p><div class="meteo tend">${gt.map(g=>tile(g,true)).join('')}</div>`:''}
@@ -503,10 +503,23 @@ function localDb(){const K='orto-db-v1',subs=[];
   vuoto:()=>!D.prose&&!D.diario,
   async meteo(forza){const c=col('config').orto;if(!c||c.lat==null)return;const m=col('meteo').previsioni;
    if(!forza&&m&&Date.now()-new Date(m.aggiornato)<3*3600e3)return;
-   const u=`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,weather_code&hourly=soil_temperature_6cm&timezone=auto&forecast_days=8`;
+   const u=`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,weather_code&hourly=soil_temperature_6cm&timezone=auto&forecast_days=16`;
    const r=await fetch(u);if(!r.ok)throw new Error('meteo '+r.status);const d=await r.json(),dl=d.daily,hr=d.hourly||{},suolo={};
    (hr.time||[]).forEach((t,i)=>{const v=hr.soil_temperature_6cm[i];if(v!=null)(suolo[t.slice(0,10)]=suolo[t.slice(0,10)]||[]).push(v)});
-   col('meteo').previsioni={aggiornato:new Date().toISOString(),luogo:c.luogo||'',fonte:'Open-Meteo',giorni:dl.time.map((day,i)=>{const s=suolo[day];return{d:day,tmin:dl.temperature_2m_min[i],tmax:dl.temperature_2m_max[i],pioggia:dl.precipitation_sum[i]||0,prob:dl.precipitation_probability_max[i],vento:dl.wind_speed_10m_max[i]||0,codice:dl.weather_code[i],suolo:s?Math.round(s.reduce((a,b)=>a+b,0)/s.length*10)/10:null}})};save()}};
+   const kk=day=>{const k=day.slice(5,10);return k==='02-29'?'02-28':k};
+   let cl=col('meteo').clima;
+   if(!cl||Math.abs(cl.lat-c.lat)>.01||Math.abs(cl.lon-c.lon)>.01){try{
+    const ra=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${c.lat}&longitude=${c.lon}&start_date=1991-01-01&end_date=2020-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`);
+    if(ra.ok){const a=(await ra.json()).daily,per={};a.time.forEach((day,i)=>{const v=[a.temperature_2m_max[i],a.temperature_2m_min[i],a.precipitation_sum[i]];if(!v.includes(null))(per[kk(day)]=per[kk(day)]||[]).push(v)});
+     const keys=[...Array(365)].map((_,n)=>new Date(Date.UTC(2001,0,1+n)).toISOString().slice(5,10)),norm={},r1=x=>Math.round(x*10)/10;
+     keys.forEach((k,n)=>{const vals=[];for(let q=-7;q<=7;q++)vals.push(...(per[keys[(n+q+365)%365]]||[]));if(vals.length){const m=f=>vals.reduce((t,v)=>t+v[f],0)/vals.length;norm[k]=[r1(m(0)),r1(m(1)),Math.round(m(2)*100)/100]}});
+     cl=col('meteo').clima={lat:c.lat,lon:c.lon,periodo:'1991-2020',norm}}}catch{}}
+   const giorni=dl.time.map((day,i)=>{if(dl.temperature_2m_max[i]==null)return null;const s=suolo[day],g={d:day,tmin:dl.temperature_2m_min[i],tmax:dl.temperature_2m_max[i],pioggia:dl.precipitation_sum[i]||0,prob:dl.precipitation_probability_max[i],vento:dl.wind_speed_10m_max[i]||0,codice:dl.weather_code[i],suolo:s?Math.round(s.reduce((a,b)=>a+b,0)/s.length*10)/10:null};const n=cl?.norm?.[kk(day)];if(n)[g.nmax,g.nmin,g.npioggia]=n;return g}).filter(Boolean);
+   const sint=(gs,nome)=>{gs=gs.filter(g=>g.nmax!=null);if(!gs.length)return null;const av=f=>gs.reduce((t,g)=>t+f(g),0)/gs.length,r1=x=>Math.round(x*10)/10,t=av(g=>(g.tmax+g.tmin)/2),tn=av(g=>(g.nmax+g.nmin)/2);
+    return{nome,dal:gs[0].d,al:gs[gs.length-1].d,t:r1(t),tn:r1(tn),anom:r1(t-tn),pioggia:r1(gs.reduce((a,g)=>a+g.pioggia,0)),npioggia:r1(gs.reduce((a,g)=>a+g.npioggia,0)),gelo:gs.filter(g=>g.tmin<=0).length}};
+   const prev={aggiornato:new Date().toISOString(),luogo:c.luogo||'',fonte:'Open-Meteo',affidabili:7,giorni};
+   if(cl){prev.clima=cl.periodo;prev.periodi=[sint(giorni.slice(0,7),'Prossimi 7 giorni'),sint(giorni.slice(7),'Tendenza seconda settimana')].filter(Boolean)}
+   col('meteo').previsioni=prev;save()}};
  return db}
 let rq=0;const soon=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;if(dlg.open&&body.querySelector('form'))return;if(document.activeElement?.closest?.('#fcfg'))return;render()})};
 dlg.addEventListener('close',()=>render());
