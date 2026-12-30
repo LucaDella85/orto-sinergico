@@ -11,7 +11,7 @@ Ci sono due versioni dallo stesso sorgente:
 - `artifact.html` (artifact Claude): dati nel database dell'artifact, meteo scritto ogni mattina da un'attività pianificata con `meteo.py`.
 
 ## File
-- `template.html` + `colture.json`: sorgenti. `python3 build.py` genera `index.html` e `artifact.html`.
+- `template.html` + `lavagna.js` + `colture.json`: sorgenti (`lavagna.js` è la lavagna in scala delle prose). `python3 build.py` genera `index.html` e `artifact.html`.
 - `sw.js`: cache per l'uso offline (aumenta `VER` a ogni versione).
 - `seed.json`: dati iniziali.
 - `meteo.py`: scarica le previsioni da Open-Meteo (`python3 meteo.py LAT LON "Luogo"`); un'attività pianificata le scrive ogni mattina nel database dell'app.

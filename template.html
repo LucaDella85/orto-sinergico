@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Orto sinergico</title>
-<meta name="claude:search" content="App per pianificare e gestire un orto sinergico e rigenerativo: calendario delle colture con semenzaio, semina, trapianto e raccolta, piano delle prose con controllo delle consociazioni e delle rotazioni, diario dei lavori e delle concimazioni, previsioni meteo per scegliere i giorni di semina. Somiglia a un'agenda dell'orto o a un calendario lunare delle semine.">
+<meta name="claude:search" content="App per pianificare e gestire un orto sinergico e rigenerativo: calendario delle colture con semenzaio, semina, trapianto e raccolta, lavagna in scala dell'orto dove disegnare le prose e segnare le piante, piano delle prose con controllo delle consociazioni e delle rotazioni, diario dei lavori e delle concimazioni, previsioni meteo per scegliere i giorni di semina. Somiglia a un'agenda dell'orto o a un calendario lunare delle semine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -97,6 +97,38 @@ ul.l{margin:0;padding-left:20px}ul.l li{margin:3px 0}
 .warn{font-size:14px;margin-top:6px}
 .warn div{margin:2px 0}
 .prev{font-size:13px;color:var(--mut);margin-top:4px}
+/* lavagna */
+.lavtop{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:20px 0 12px}.lavtop select{width:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg>*{border:0;border-radius:0;background:none;padding:9px 13px;min-height:44px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.seg>[aria-current],.seg>[aria-pressed=true]{background:var(--verde2);color:#fff}
+.seg>:focus-visible,.attrezzi>:focus-visible{outline-offset:-3px}
+.lav{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+.attrezzi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:12px 12px 0 0;overflow:hidden;background:var(--card)}
+.attrezzi button{border:0;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:13px;line-height:1.1}
+.attrezzi button[aria-pressed=true]{background:var(--verde2);color:#fff}
+.attrezzi svg,.zoom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.opz{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-top:0;background:var(--card)}
+.opz label{margin:0;display:inline-flex;align-items:center;gap:6px}.opz input{width:62px;min-height:40px;padding:6px 8px}
+.tela{position:relative;border:1px solid var(--line);border-top:0;overflow:hidden;background:var(--soft)}
+#tela{display:block;width:100%;height:clamp(340px,68vh,760px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+#tela[data-modo=prosa],#tela[data-modo=file],#tela[data-modo=punti]{cursor:crosshair}#tela[data-modo=gomma]{cursor:pointer}
+#tela path{fill:none;stroke-linecap:round}#tela text{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-linejoin:round;pointer-events:none}
+.t-orto{fill:var(--card);stroke:var(--mut)}.t-gr{stroke:var(--line)}#tela .t-mt text{fill:var(--mut);stroke:none;font-weight:400}
+.t-pr{fill:light-dark(#ecdfc9,#3b2f21);stroke:var(--terra)}.t-pr.on{stroke:var(--acc)}
+.t-sel{fill:none;stroke:var(--acc)}.t-man{fill:var(--card);stroke:var(--acc)}
+.zoom{display:flex;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;overflow:hidden;background:var(--card)}.zoom button{flex:1;border:0;border-right:1px solid var(--line);border-radius:0;background:none;padding:0 10px;font-size:22px;display:flex;gap:6px;align-items:center;justify-content:center}.zoom button:last-child{flex:2;border-right:0;font-size:15px}.zoom>:focus-visible{outline-offset:-3px}
+#lavInfo{padding:4px 10px;height:58px;overflow:hidden;line-height:1.35;display:flex;align-items:center;border:1px solid var(--line);border-top:0;background:var(--card)}
+#lavPan .tit{display:flex;align-items:center;gap:8px;font-size:21px;margin:2px 0 6px}#lavPan .tit i,.elenco i{width:14px;height:14px;border-radius:50%;flex:none}
+#lavPan .grande{margin:0 0 4px;font-weight:600}#lavPan fieldset{border:0;padding:0;margin:10px 0 0}#lavPan legend{font-weight:600;font-size:14px;padding:0}
+.lnk{border:0;background:none;padding:0;min-height:36px;color:var(--verde2)}
+.due>div,.tre>div{flex:1}.due,.tre{flex-wrap:nowrap!important}
+.ck{display:inline-flex;align-items:center;gap:6px;margin:0;min-height:44px;font-weight:400;font-size:15px}.ck input{width:20px;height:20px;min-height:0}
+.az{margin-top:14px}.elenco{display:grid;margin:10px 0}
+.elenco button{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:9px 0}.elenco span{font-weight:400;color:var(--mut);font-size:15px}
+#lavMis{margin-top:14px}#lavMis summary{font-weight:600;cursor:pointer;min-height:28px}
+@media(max-width:900px){.lav{grid-template-columns:minmax(0,1fr)}#tela{height:clamp(300px,50vh,620px)}}
+@media(max-width:760px){.lavtop{margin:12px 0 10px;gap:8px}.lavtop .seg>*{padding:9px 11px;font-size:15px}}
 /* diario */
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -321,7 +353,7 @@ let ANNO=anno0();
 V.prose=()=>{
  const anni=new Set([ANNO,today.getFullYear(),today.getFullYear()+1]);S.prose.forEach(p=>Object.keys(p.piano||{}).forEach(a=>anni.add(+a)));
  const prose=[...S.prose].sort((a,b)=>(a.ordine??99)-(b.ordine??99));
- return`<h2>Le prose</h2>
+ return`<div class="lavtop"><h2 style="margin:0">Le prose</h2>${segProse('prose')}</div>
  <div class="row"><label for="anno" style="margin:0">Anno</label><select id="anno" style="width:auto">${[...anni].sort().map(a=>`<option ${a===ANNO?'selected':''}>${a}</option>`).join('')}</select>
  <button data-prosa-nuova>Aggiungi una prosa</button></div>
  <p class="small mut">Per ogni prosa e stagione l’app controlla le consociazioni, la presenza di leguminose, liliacee e fiori (il trio dell’orto sinergico) e la rotazione rispetto all’ultimo anno registrato.</p>
@@ -341,7 +373,7 @@ function cardProsa(p){const pi=p.piano?.[ANNO]||{};const ap=annoPrec(p);
    if(a.A>=3)w.push(`<div class="v-att">${a.A} colture molto esigenti: aggiungi compost maturo</div>`)}
   return`<div class="stag"><h4>${s.l}<button class="chip" data-add="${esc(p.id)}|${s.k}">+ coltura</button></h4>
   <div class="row">${ids.map(i=>`<span class="chip">${byId[i]?`<span data-scheda="${esc(i)}">${esc(nome(i))}</span>`:esc(i)}<button class="x" data-rm="${esc(p.id)}|${s.k}|${esc(i)}" aria-label="Togli ${esc(nome(i))}">×</button></span>`).join('')||'<span class="mut small">Vuota</span>'}</div>
-  <div class="warn">${w.join('')}</div>${prev.length?`<div class="prev">Nel ${ap}: ${prev.map(i=>esc(nome(i))).join(', ')}</div>`:''}</div>`}).join('')}</div>`}
+  <div class="warn">${w.join('')}</div>${suLavagna(p,s.k)}${prev.length?`<div class="prev">Nel ${ap}: ${prev.map(i=>esc(nome(i))).join(', ')}</div>`:''}</div>`}).join('')}</div>`}
 
 let DF={tipo:'',stato:''};
 V.diario=()=>{const l=S.diario.filter(e=>(!DF.tipo||e.tipo===DF.tipo)&&(!DF.stato||e.stato===DF.stato)).sort((a,b)=>a.data<b.data?1:-1);
@@ -374,15 +406,16 @@ V.impostazioni=()=>`<h2>Impostazioni</h2>
  <div class="card" style="max-width:620px;margin-top:16px"><h3>Copia dei dati</h3><p class="small mut" style="margin-top:0">Copia prose e diario in formato testo per conservarli altrove.</p><button id="copia">Copia i dati</button> <span id="copmsg" class="small mut"></span></div>
  ${STANDALONE?`<div class="card" style="max-width:620px;margin-top:16px"><h3>Backup sul telefono</h3><p class="small mut" style="margin-top:0">Prose e diario sono salvati solo in questo browser. Scarica ogni tanto un backup: se cambi telefono o cancelli i dati del browser lo potrai reimportare.</p><div class="row"><button id="bkdown">Scarica backup</button><label class="btn" style="margin:0;display:inline-flex;align-items:center">Importa backup<input type="file" id="bkup" accept="application/json,.json" hidden></label></div><span id="bkmsg" class="small mut"></span></div>`:''}`;
 
+/*LAVAGNA*/
 /* ---------- render ---------- */
 let VIEW='oggi';
 function render(){const h=location.hash.slice(1);VIEW=V[h]?h:'oggi';
- document.querySelectorAll('#nav a,#tabbar a,#altro a').forEach(a=>{if(a.hash==='#'+VIEW)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('#nav a,#tabbar a,#altro a').forEach(a=>{if(a.hash==='#'+(VIEW==='lavagna'?'prose':VIEW))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  {const ab=document.getElementById('altroBtn');if(ab){if(['colture','pratiche','impostazioni'].includes(VIEW))ab.setAttribute('aria-current','page');else ab.removeAttribute('aria-current')}}
  $('#hero').innerHTML=VIEW==='oggi'?hero():'';
  const act=document.activeElement?.id;
  $('#view').innerHTML=V[VIEW]();
- if(VIEW==='calendario')drawCal();if(VIEW==='colture')drawColture();
+ if(VIEW==='calendario')drawCal();if(VIEW==='colture')drawColture();if(VIEW==='lavagna')lavMonta();
  if(act&&$('#'+act)&&/^(fq|cq)$/.test(act)){const e=$('#'+act);e.focus();e.setSelectionRange?.(e.value.length,e.value.length)}}
 function hero(){let h='<div class="anno"><div class="wrap"><div class="strip">';
  for(let i=0;i<24;i++){h+=`<button data-q="${i}" class="${i===OGGI?'now':''}${i===SEL?' sel':''}" title="${esc(qLab(i))}" aria-label="${esc(qLab(i))}">`+FASI.map(f=>{const n=COLTURE.filter(c=>c[f.k].includes(i)).length;return`<span style="height:${n*2.2}%;background:var(--${f.s})"></span>`}).join('')+'</button>'}
@@ -433,6 +466,7 @@ function formProsa(p){p=p||{};
  <div class="row" style="margin-top:14px;justify-content:space-between"><button class="pri" type="submit">Salva</button>${p.id?`<button type="button" data-pdel="${esc(p.id)}">Elimina prosa</button>`:''}</div><p id="pmsg" class="small v-no"></p></form>`);
  $('#fp').onsubmit=async ev=>{ev.preventDefault();if(!S.db)return $('#pmsg').textContent='Archivio non raggiungibile.';
   const d={nome:$('#p_n').value.trim(),larghezza:$('#p_w').value.trim(),lunghezza:$('#p_l').value.trim(),ordine:+$('#p_o').value||99,note:$('#p_note').value.trim()};
+  if(p.geo){const g={...p.geo},oriz=g.w>g.h,a=media(d.larghezza),b=media(d.lunghezza);if(a&&d.larghezza!==(p.larghezza||''))g[oriz?'h':'w']=a;if(b&&d.lunghezza!==(p.lunghezza||''))g[oriz?'w':'h']=b;d.geo=g}
   try{if(p.id)await S.db.doc('prose/'+p.id).update(d);else await S.db.collection('prose').add({...d,piano:{}});dlg.close()}catch(x){$('#pmsg').textContent='Salvataggio non riuscito: '+(x?.message||x)}}}
 function formAdd(pid,st){const p=S.prose.find(x=>x.id===pid);if(!p)return;const cur=p.piano?.[ANNO]?.[st]||[];
  const sug=COLTURE.filter(c=>!cur.includes(c.id)).map(c=>{const a=analisi([...cur,c.id]);const sc=a.buone.length-a.cattive.length*3;return[c,sc,a.cattive.length]}).sort((a,b)=>b[1]-a[1]);
@@ -521,7 +555,7 @@ function localDb(){const K='orto-db-v1',subs=[];
    if(cl){prev.clima=cl.periodo;prev.periodi=[sint(giorni.slice(0,7),'Prossimi 7 giorni'),sint(giorni.slice(7),'Tendenza seconda settimana')].filter(Boolean)}
    col('meteo').previsioni=prev;save()}};
  return db}
-let rq=0;const soon=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;if(dlg.open&&body.querySelector('form'))return;if(document.activeElement?.closest?.('#fcfg'))return;render()})};
+let rq=0;const soon=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;if(dlg.open&&body.querySelector('form'))return;if(document.activeElement?.closest?.('#fcfg'))return;if(VIEW==='lavagna'){if(!dlg.open)lavAgg();return}render()})};
 dlg.addEventListener('close',()=>render());
 (async()=>{const timer=setTimeout(()=>flash('Archivio non raggiungibile: i dati potrebbero non essere aggiornati'),10000);
  let db=null;
@@ -532,9 +566,10 @@ dlg.addEventListener('close',()=>render());
  if(!db){clearTimeout(timer);flash('Archivio non disponibile in questa vista: il calendario funziona, prose e diario no');return}
  S.db=db;const err=x=>{clearTimeout(timer);flash('Errore archivio: '+(x?.code||''))};
  const ok=s=>{if(!s.metadata.fromCache){clearTimeout(timer);flash('')}};
- db.collection('prose').onSnapshot(s=>{S.prose=s.docs.map(d=>({id:d.id,...d.data()}));ok(s);soon()},err);
+ db.collection('prose').onSnapshot(s=>{S.prose=s.docs.map(d=>({id:d.id,...d.data(),...L.pend[d.id]}));ok(s);soon()},err);
  db.collection('diario').onSnapshot(s=>{S.diario=s.docs.map(d=>({id:d.id,...d.data()}));ok(s);soon()},err);
  db.doc('config/orto').onSnapshot(s=>{S.cfg=s.exists?s.data():{};if(VIEW!=='impostazioni')soon()},err);
+ db.doc('config/lavagna').onSnapshot(s=>{S.lav=s.exists?s.data():null;soon()},err);
  db.doc('meteo/previsioni').onSnapshot(s=>{S.meteo=s.exists?s.data():null;soon()},err);
 })();
 }
