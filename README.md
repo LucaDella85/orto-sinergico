@@ -14,5 +14,5 @@ Ci sono due versioni dallo stesso sorgente:
 - `template.html` + `lavagna.js` + `colture.json`: sorgenti (`lavagna.js` è la lavagna in scala delle prose). `python3 build.py` genera `index.html` e `artifact.html`.
 - `sw.js`: cache per l'uso offline (aumenta `VER` a ogni versione).
 - `seed.json`: dati iniziali.
-- `meteo.py`: scarica le previsioni da Open-Meteo (`python3 meteo.py LAT LON "Luogo"`); un'attività pianificata le scrive ogni mattina nel database dell'app.
+- `meteo.py`: scarica le previsioni da Open-Meteo, con ICON-2I (ItaliaMeteo-ARPAE, circa 2 km) nei primi 3 giorni (`python3 meteo.py LAT LON "Luogo"`); un'attività pianificata le scrive ogni mattina nel database dell'app.
 - `manifest.webmanifest`, `icon*`: installazione sul telefono.
